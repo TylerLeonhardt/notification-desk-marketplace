@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Notifications</title>
+	<link rel="stylesheet" href="/shell.css">
+</head>
+<body>
+	<header class="top">
+		<div class="heading">
+			<h1>Notifications</h1>
+			<p id="run" class="muted">Loading…</p>
+		</div>
+		<div class="run-actions">
+			<span id="request" class="muted" role="status" aria-live="polite"></span>
+			<button id="run-now" type="button">Run triage now</button>
+		</div>
+	</header>
+	<div id="tabs" class="tabs" role="tablist" aria-label="Notification views"></div>
+	<main id="panel" class="panel" role="tabpanel" tabindex="-1">
+		<p id="placeholder" class="placeholder" hidden></p>
+		<button id="build" class="placeholder-action" type="button" hidden>Build the swipe deck</button>
+		<iframe id="frame" title="Notification view" hidden></iframe>
+		<section id="rules" class="rules" aria-labelledby="rules-heading" tabindex="0" hidden>
+			<h2 id="rules-heading">Rule Suggestions</h2>
+			<p id="rules-status" class="muted" role="status">Loading rule suggestions…</p>
+			<div id="rules-body"></div>
+		</section>
+	</main>
+	<script src="/shell.js" type="module"></script>
+</body>
+</html>

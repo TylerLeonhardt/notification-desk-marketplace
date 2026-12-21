@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>CODENOTIFY digest</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="top">
+		<div>
+			<h1 id="title">CODENOTIFY digest</h1>
+			<p id="subtitle" class="muted"></p>
+		</div>
+		<button id="batch" type="button" disabled>No open PRs selected</button>
+	</header>
+	<p id="status" class="status" role="status" aria-live="polite"></p>
+	<div class="layout">
+		<nav aria-label="Areas">
+			<ul id="areas" class="areas"></ul>
+		</nav>
+		<main id="main" tabindex="-1"></main>
+	</div>
+	<script src="app.js" type="module"></script>
+</body>
+</html>

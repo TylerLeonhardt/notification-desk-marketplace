@@ -1,0 +1,130 @@
+{
+	"version": 1,
+	"initialization": "module",
+	"canvases": [
+		{
+			"id": "notification-desk",
+			"displayName": "Notifications",
+			"icon": "icon.png",
+			"description": "GitHub notification desk: the latest triage run, its swipe deck of Done candidates, the CODENOTIFY digest for each repo, and rule suggestions you can add with a click. Follows the store, so it updates after every triage run.",
+			"actions": [
+				{
+					"name": "get_status",
+					"description": "Summarize the latest triage run, swipe deck progress, each repo's CODENOTIFY digest, and the last run request. Read-only.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {},
+						"additionalProperties": false
+					}
+				},
+				{
+					"name": "get_decisions",
+					"description": "Return the saved Done/Keep swipe decisions for the latest run, or a given run. Read-only; never deletes notifications and is not confirmation.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"run": {
+								"type": "string",
+								"pattern": "^\\d{8}T\\d{6}Z$",
+								"description": "Triage run timestamp. Defaults to the latest classified run."
+							}
+						},
+						"additionalProperties": false
+					}
+				},
+				{
+					"name": "get_progress",
+					"description": "Return per-area caught-up state, merged PRs marked Done or kept, and skipped open PRs for one repo's CODENOTIFY digest. Read-only.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"repo": {
+								"type": "string",
+								"pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$",
+								"description": "Repository, e.g. microsoft/vscode."
+							}
+						},
+						"required": [
+							"repo"
+						],
+						"additionalProperties": false
+					}
+				},
+				{
+					"name": "report_run_request",
+					"description": "Report whether the triage automation was started after the user pressed Run triage now.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"requestId": {
+								"type": "string",
+								"description": "The ID in the brackets of the notification desk request."
+							},
+							"outcome": {
+								"type": "string",
+								"enum": [
+									"accepted",
+									"failed"
+								]
+							},
+							"detail": {
+								"type": "string",
+								"description": "One sentence: what was started, or why it was not."
+							},
+							"runStartedAt": {
+								"type": "string",
+								"description": "ISO 8601 start time of the run that is now active, when known. Matters most when the run was already active before this request."
+							}
+						},
+						"required": [
+							"requestId",
+							"outcome"
+						],
+						"additionalProperties": false
+					}
+				},
+				{
+					"name": "report_rule_approval",
+					"description": "Report the outcome of a notification desk request to add approved rules to RULES.md. Adding rules makes the desk start a triage run with the new rules.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"requestId": {
+								"type": "string",
+								"description": "The ID in the brackets of the notification desk request."
+							},
+							"outcome": {
+								"type": "string",
+								"enum": [
+									"added",
+									"partial",
+									"failed"
+								]
+							},
+							"addedRuleIds": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								},
+								"description": "For partial: the rule IDs that were added."
+							},
+							"rulesVersion": {
+								"type": "integer",
+								"description": "The Rules version in RULES.md after the change."
+							},
+							"detail": {
+								"type": "string",
+								"description": "One sentence: what changed, or why not."
+							}
+						},
+						"required": [
+							"requestId",
+							"outcome"
+						],
+						"additionalProperties": false
+					}
+				}
+			]
+		}
+	]
+}

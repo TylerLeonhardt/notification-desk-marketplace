@@ -1,0 +1,25 @@
+{
+  "name": "notification-desk-marketplace",
+  "owner": {
+    "name": "Tyler Leonhardt",
+    "url": "https://github.com/TylerLeonhardt"
+  },
+  "metadata": {
+    "description": "Tyler Leonhardt's Copilot plugins for working through GitHub notifications.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "notification-desk",
+      "source": "./plugins/notification-desk",
+      "description": "Triage GitHub notifications with your own rules, swipe through Done candidates, and catch up on CODENOTIFY areas in the Notifications desk canvas.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Tyler Leonhardt"
+      },
+      "repository": "https://github.com/TylerLeonhardt/notification-desk-marketplace",
+      "license": "MIT",
+      "keywords": ["canvas", "notifications", "triage", "github", "codenotify"]
+    }
+  ]
+}
